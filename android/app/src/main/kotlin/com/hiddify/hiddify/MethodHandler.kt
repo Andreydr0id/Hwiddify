@@ -4,7 +4,6 @@ import android.util.Log
 import com.hiddify.hiddify.bg.BoxService
 //import com.hiddify.hiddify.bg.BoxService.Companion.workingDir
 import com.hiddify.hiddify.constant.Status
-import com.hiddify.hiddify.utils.DeviceMemory
 import com.hiddify.hiddify.utils.answer
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.plugin.common.MethodCall
@@ -12,6 +11,7 @@ import io.flutter.plugin.common.MethodChannel
 
 import com.hiddify.core.libbox.Libbox
 import com.hiddify.core.mobile.Mobile
+import com.hiddify.core.mobile.SetupOptions
 import com.hiddify.core.mobile.SetupOptions
 import com.hiddify.hiddify.bg.Bugs
 import kotlinx.coroutines.CoroutineScope
@@ -35,6 +35,7 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
             Stop("stop"),
             Restart("restart"),
             GetGrpcServerPublicKey("get_grpc_server_public_key"),
+            GetAndroidId("get_android_id"),
 
         }
     }
@@ -59,6 +60,12 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                 }
             }
 
+            Trigger.GetAndroidId.method -> {
+                GlobalScope.launch {
+                    result.answer(call.method) { Mobile.getAndroidId() }
+                }
+            }
+
             Trigger.Setup.method -> {
                 GlobalScope.launch {
                     result.answer(call.method) {
@@ -80,16 +87,9 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                                 it.listen= "127.0.0.1:" + grpcPort
                                 it.secret=""
                                 it.debug = Settings.debugMode
-                                DeviceMemory.applyTo(it)
                             }, BoxService.activePlatformInterface)
-
-//                            Libbox.setup(Settings.baseDir, Settings.workingDir, Settings.tempDir, false)
-                        Libbox.redirectStderr(File(Settings.workingDir, "stderr2.log").path)
-                        ""
-                    }
                 }
             }
-
 
             Trigger.Start.method -> {
                 scope.launch {
@@ -159,35 +159,33 @@ class MethodHandler(private val scope: CoroutineScope) : FlutterPlugin,
                 }
             }
 
-//            Trigger.Restart.method -> {
-//                scope.launch(Dispatchers.IO) {
-//                    result.runCatching {
-//                        val args = call.arguments as Map<*, *>
-//                        Settings.activeConfigPath = args["path"] as String? ?: ""
-//                        Settings.activeProfileName = args["name"] as String? ?: ""
-//                        val mainActivity = MainActivity.instance
-//                        val started = mainActivity.serviceStatus.value == Status.Started
-//                        if (!started) return@launch success(true)
-//                        val restart = Settings.rebuildServiceMode()
-//                        if (restart) {
-//                            mainActivity.reconnect()
-//                            BoxService.stop()
-//                            delay(1000L)
-//                            mainActivity.startService()
-//                            return@launch success(true)
-//                        }
-//                        runCatching {
-//                            Libbox.newStandaloneCommandClient().serviceReload()
-//                            success(true)
-//                        }.onFailure {
-//                            error(it)
-//                        }
-//                    }
-//                }
-//            }
+            //            Trigger.Restart.method -> {
+            //                scope.launch(Dispatchers.IO) {
+            //                    result.runCatching {
+            //                        val args = call.arguments as Map<*, *>
+            //                        Settings.activeConfigPath = args["path"] as String? ?: ""
+            //                        Settings.activeProfileName = args["name"] as String? ?: ""
+            //                        val mainActivity = MainActivity.instance
+            //                        val started = mainActivity.serviceStatus.value == Status.Started
+            //                        if (!started) return@launch success(true)
+            //                        val restart = Settings.rebuildServiceMode()
+            //                        if (restart) {
+            //                            mainActivity.reconnect()
+            //                            BoxService.stop()
+            //                            delay(1000L)
+            //                            mainActivity.startService()
+            //                            return@launch success(true)
+            //                        }
+            //                        runCatching {
+            //                            Libbox.newStandaloneCommandClient().serviceReload()
+            //                            success(true)
+            //                        }.onFailure {
+            //                            error(it)
+            //                        }
+            //                    }
+            //                }
+            //            }
 
             else -> result.notImplemented()
         }
     }
-}
-

@@ -182,6 +182,7 @@ class DioHttpClient with InfraLogger {
       headers: {
         "User-Agent": userAgent ?? this.userAgent,
         if (basicAuth != null) "authorization": basicAuth,
+        if (hwidEnabled && hwid != null) "X-HWID": hwid,
         // "Accept": "application/json",
         // "Content-Type": "application/json",
       },

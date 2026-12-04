@@ -148,6 +148,19 @@ class SettingsPage extends HookConsumerWidget {
             icon: Icons.layers_rounded,
             namedLocation: context.namedLocation('general'),
           ),
+          // HWID transfer toggle
+          ListTile(
+            title: Text(t.general.hwid_enabled),
+            trailing: Switch(
+              value: ref.watch(hwidEnabledPreference),
+              onChanged: (value) async {
+                await ref.read(configOptionNotifierProvider.notifier).setHwidEnabled(value);
+              },
+            ),
+            onTap: () async {
+              await ref.read(configOptionNotifierProvider.notifier).setHwidEnabled(!ref.watch(hwidEnabledPreference));
+            },
+          ),
           if (ref.watch(hasAnyProfileProvider).value ?? false)
             SettingsSection(
               title: t.pages.settings.chain.title,

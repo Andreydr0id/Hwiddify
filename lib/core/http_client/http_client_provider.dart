@@ -5,13 +5,22 @@ import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+
+
+/// HWID provider for managing the unique Hardware ID.
+final hwidProvider = StateProvider<String>((ref) => '');
+
 part 'http_client_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 DioHttpClient httpClient(Ref ref) {
+  final hwidEnabled = ref.watch(ConfigOptions.hwidEnabled);
+  final hwid = ref.watch(hwidProvider);
   final client = DioHttpClient(
     timeout: const Duration(seconds: 15),
     userAgent: ref.watch(appInfoProvider).requireValue.userAgent,
+    hwid: hwid,
+    hwidEnabled: hwidEnabled,
     debug: kDebugMode,
   );
 

@@ -1509,5 +1509,8 @@
       "missingLicense": "Psiphon лицензиясы қажет",
       "missingLicenseMsg": "Бұл профиль Psiphon пайдаланады. Жалғастыру үшін Psiphon лицензиясын қабылдаңыз."
     }
+  },
+  "general": {
+    "hwid-enabled": "HWID Transfer"
   }
 }

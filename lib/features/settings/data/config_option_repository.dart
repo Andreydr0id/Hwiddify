@@ -259,6 +259,7 @@ abstract class ConfigOptions {
   static final enableTlsMixedSniCase = PreferencesNotifier.create<bool, bool>("enable-tls-mixed-sni-case", false);
 
   static final enableTlsPadding = PreferencesNotifier.create<bool, bool>("enable-tls-padding", false);
+  static final hwidEnabled = PreferencesNotifier.create<bool, bool>("hwid-enabled", true);
 
   static final tlsPaddingSize = PreferencesNotifier.create<OptionalRange, String>(
     "tls-padding-size",
@@ -493,6 +494,7 @@ abstract class ConfigOptions {
     "enable-tproxy-port": enableTproxyPort,
     "enable-direct-port": enableDirectPort,
     "enable-redirect-port": enableRedirectPort,
+    "hwid-enabled": hwidEnabled,
     "tun-implementation": tunImplementation,
     "mtu": mtu,
     "strict-route": strictRoute,
