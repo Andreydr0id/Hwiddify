@@ -7,7 +7,7 @@ on:
       targets:
         description: 'Android targets JSON'
         required: false
-        default: '["arm64"]'
+        default: '["apk"]'
   workflow_call:
     inputs:
       release:
