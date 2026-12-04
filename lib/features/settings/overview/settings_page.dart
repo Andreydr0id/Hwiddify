@@ -150,15 +150,11 @@ class SettingsPage extends HookConsumerWidget {
             namedLocation: context.namedLocation('general'),
           ),
           // HWID transfer toggle
-         SwitchListTile(
-           title: Text(t.general.hwid_enabled),
-           value: ref.watch(ConfigOptions.hwidEnabled),
-           onChanged: (value) async {
-             await ref.read(ConfigOptions.hwidEnabled.notifier).update(value);
-           },
-         ),
-            onTap: () async {
-              await ref.read(configOptionNotifierProvider.notifier).setHwidEnabled(!ref.watch(hwidEnabledPreference));
+          SwitchListTile(
+            title: Text(t.general.hwid_enabled),
+            value: ref.watch(ConfigOptions.hwidEnabled),
+            onChanged: (value) async {
+              await ref.read(ConfigOptions.hwidEnabled.notifier).update(value);
             },
           ),
           if (ref.watch(hasAnyProfileProvider).value ?? false)
@@ -168,6 +164,7 @@ class SettingsPage extends HookConsumerWidget {
               subtitle: Text(t.pages.settings.chain.subtitle),
               namedLocation: context.namedLocation('chainOptions'),
             ),
+
           SettingsSection(
             title: t.pages.settings.routing.title,
             icon: Icons.route_rounded,
