@@ -6,6 +6,7 @@ import 'package:hiddify/core/router/dialog/dialog_notifier.dart';
 import 'package:hiddify/core/router/go_router/helper/active_breakpoint_notifier.dart';
 import 'package:hiddify/features/profile/notifier/active_profile_notifier.dart';
 import 'package:hiddify/features/settings/notifier/config_option/config_option_notifier.dart';
+import 'package:hiddify/features/settings/data/config_option_repository.dart';
 import 'package:hiddify/features/settings/notifier/reset_tunnel/reset_tunnel_notifier.dart';
 import 'package:hiddify/hiddifycore/hiddify_core_service_provider.dart';
 import 'package:hiddify/utils/utils.dart';
@@ -149,14 +150,13 @@ class SettingsPage extends HookConsumerWidget {
             namedLocation: context.namedLocation('general'),
           ),
           // HWID transfer toggle
-          ListTile(
-            title: Text(t.general.hwid_enabled),
-            trailing: Switch(
-              value: ref.watch(hwidEnabledPreference),
-              onChanged: (value) async {
-                await ref.read(configOptionNotifierProvider.notifier).setHwidEnabled(value);
-              },
-            ),
+         SwitchListTile(
+           title: Text(t.general.hwid_enabled),
+           value: ref.watch(ConfigOptions.hwidEnabled),
+           onChanged: (value) async {
+             await ref.read(ConfigOptions.hwidEnabled.notifier).update(value);
+           },
+         ),
             onTap: () async {
               await ref.read(configOptionNotifierProvider.notifier).setHwidEnabled(!ref.watch(hwidEnabledPreference));
             },
