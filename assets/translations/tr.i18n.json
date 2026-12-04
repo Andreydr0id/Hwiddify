@@ -1511,6 +1511,6 @@
     }
   },
   "general": {
-    "hwid-enabled": "HWID Transfer"
+    "hwid_enabled": "HWID Transfer"
   }
 }
