@@ -9,7 +9,17 @@ import 'package:hiddify/utils/custom_loggers.dart';
 
 class DioHttpClient with InfraLogger {
   final Map<String, Dio> _dio = {};
-  DioHttpClient({required Duration timeout, required this.userAgent, required bool debug}) {
+  final String? hwid;
+  final bool hwidEnabled;
+
+  DioHttpClient({
+    required Duration timeout,
+    required this.userAgent,
+    required bool debug,
+    this.hwid,
+    this.hwidEnabled = true,
+  }) {
+
     for (final mode in ["proxy", "direct", "both"]) {
       _dio[mode] = Dio(
         BaseOptions(
@@ -182,7 +192,8 @@ class DioHttpClient with InfraLogger {
       headers: {
         "User-Agent": userAgent ?? this.userAgent,
         if (basicAuth != null) "authorization": basicAuth,
-        if (hwidEnabled && hwid != null) "X-HWID": hwid,
+        if (hwidEnabled && hwid != null && hwid!.isNotEmpty) "X-HWID": hwid!,
+
         // "Accept": "application/json",
         // "Content-Type": "application/json",
       },
